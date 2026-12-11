@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: '6Skill',
-  tagline: '好用的 Skills 都在这里，按分类和标签随用随查',
+  tagline: '好用的 Skills 都在这里：用好的 skills，站在巨人的肩膀上',
   favicon: 'img/favicon.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -134,7 +134,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} 6Skill. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} 6Skill.cn. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,

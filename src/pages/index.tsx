@@ -29,6 +29,20 @@ const steps: {icon: FeatherIconName; title: string; description: string}[] = [
   },
 ];
 
+// 副标题较长，允许在全角冒号处折行，断句更自然
+function renderTagline(tagline: string): ReactNode {
+  const parts = tagline.split('：');
+  if (parts.length < 2) {
+    return tagline;
+  }
+  return (
+    <>
+      {parts[0]}：<wbr />
+      {parts.slice(1).join('：')}
+    </>
+  );
+}
+
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
   return (
@@ -39,7 +53,9 @@ function HomepageHeader() {
             <Heading as="h1" className="hero__title">
               {siteConfig.title}
             </Heading>
-            <p className="hero__subtitle">{siteConfig.tagline}</p>
+            <p className="hero__subtitle">
+              {renderTagline(siteConfig.tagline)}
+            </p>
             <div className={styles.buttons}>
               <Link className="button button--secondary button--lg" to="/docs/intro">
                 开始使用
