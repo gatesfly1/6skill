@@ -3,6 +3,7 @@ sidebar_position: 3
 title: dsh-market
 description: DeepSeek Harness 内置的可视化插件市场，可浏览、搜索并一键安装 12000+ 社区插件。
 tags: [插件, 工具链, DSH]
+keywords: [dsh-market, DSH, DeepSeek Harness, 插件市场, 一键安装, 社区插件, 开发工具, 工具链]
 ---
 
 DeepSeek Harness（DSH）里的插件市场：浏览 12000+ 社区插件，搜索、一键安装并保持更新。

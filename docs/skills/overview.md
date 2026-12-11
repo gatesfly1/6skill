@@ -3,6 +3,7 @@ sidebar_position: 1
 sidebar_label: 总览
 title: 技能库总览
 description: 站内所有 skill 条目的一览表，按分类整理。
+keywords: [skills 总览, 技能列表, skills 目录, 分类索引, Agent Skills 导航]
 ---
 
 站内收录的 skill 按分类整理如下，点击名称查看详情。

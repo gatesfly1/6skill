@@ -3,6 +3,7 @@ sidebar_position: 2
 title: neon-frame-forerun
 description: video-shotcraft 镜头库里的霓虹框奔画卡：霓虹框先奔画圈位，页面在框内由暗转亮，组件从 3D 上空带同形软影错峰贴落。
 tags: [动效, 视频, Remotion]
+keywords: [neon-frame-forerun, video-shotcraft, 霓虹框, 3D 动效, 界面登场, Remotion, 镜头卡, 前端动效]
 ---
 
 video-shotcraft 镜头库中「界面登场与陈列」分类的一张镜头配方卡。效果是**先立框、后填肉**：强透视的直角霓虹框从左缘中点分出两颗白热亮头，上下对奔画出整个框的位置；框合拢的同时页面由暗转亮，框内的组件和文字从 3D 上空带着同形软影错峰贴落到面板上，背景的霓虹隧道终段熄灭，把亮度让给主角。

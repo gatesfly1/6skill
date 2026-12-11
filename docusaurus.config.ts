@@ -70,6 +70,14 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/social-card.png',
+
+    // 全站生效的 meta 标签
+    metadata: [
+      {name: 'keywords', content: 'skills,skill,Claude Code,Claude Skills,AI 技能,Agent Skills,技能库,开源工具,开发工具,前端动效,插件市场'},
+      {name: 'author', content: '6skill.cn'},
+      {name: 'robots', content: 'index, follow'},
+      {property: 'og:site_name', content: '6Skill'},
+    ],
     colorMode: {
       respectPrefersColorScheme: true,
     },

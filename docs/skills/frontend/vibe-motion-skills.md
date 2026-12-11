@@ -3,6 +3,7 @@ sidebar_position: 3
 title: vibe-motion/skills
 description: 17 个程序化动画与视频方向的 agent skills 合集，基于 Remotion、Three.js、p5.js。
 tags: [动效, 视频, Remotion, Three.js]
+keywords: [vibe-motion, agent skills, Remotion, Three.js, p5.js, 程序化动画, 视频生成, Claude Code skills, 动效设计]
 ---
 
 vibe-motion 组织维护的 agent skills 合集，README 列出 17 个 skill，全部围绕程序化动画与视频。

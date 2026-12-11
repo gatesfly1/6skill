@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import {PageMetadata} from '@docusaurus/theme-common';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import TerminalDemo from '@site/src/components/TerminalDemo';
 import FeatherIcon, {type FeatherIconName} from '@site/src/components/FeatherIcon';
@@ -95,6 +96,18 @@ export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout title={siteConfig.title} description={siteConfig.tagline}>
+      <PageMetadata
+        keywords={[
+          'skills',
+          'Claude Code skills',
+          'Agent Skills',
+          'AI 技能',
+          '技能库',
+          '开源 skills 导航',
+          '开发工具',
+          '前端动效',
+        ]}
+      />
       <HomepageHeader />
       <main>
         <HomepageFeatures />
