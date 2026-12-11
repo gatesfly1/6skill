@@ -1,0 +1,9 @@
+{
+  "label": "工程与代码",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/engineering",
+    "description": "开发工具、插件与工程化流程相关的 skill。"
+  }
+}

@@ -1,0 +1,418 @@
+.features {
+  --tile: clamp(64px, 12vh, 118px);
+  position: relative;
+  height: 420vh;
+}
+
+/* 滚动舞台：固定在视口内，图标位置由滚动进度驱动 */
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: var(--ifm-navbar-height);
+  overflow: hidden;
+}
+
+.stage {
+  --text-op: 1;
+  --text-shift: 0px;
+  --label-op: 0;
+  --card-op: 0;
+  position: relative;
+  height: calc(100vh - var(--ifm-navbar-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 原始布局：5 行左右交错 */
+.rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.2vh, 1.5rem);
+  width: 100%;
+  padding: 0 1rem;
+}
+
+/* 文字退场后把原始布局收起，不再占用舞台空间 */
+.stage[data-collapsed='true'] .rows {
+  display: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.rowReversed {
+  flex-direction: row-reverse;
+}
+
+/* 反排行图标在右，文字右对齐后紧贴图标、落在页面右侧 */
+.rowReversed .text {
+  text-align: right;
+}
+
+.media {
+  flex: 0 0 auto;
+  width: var(--tile);
+  display: flex;
+  justify-content: center;
+}
+
+/* 图标原本所在的位置，overlay 中的图标会对齐到这里 */
+.slot {
+  width: var(--tile);
+  height: var(--tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 静态图标只在降低动效时显示，动画模式下由 overlay 中的副本接管 */
+.staticIcon {
+  width: 48%;
+  height: 48%;
+  opacity: 0;
+}
+
+/* 文字块：绘制到当前行时高亮，收拢时整体上移退场 */
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  opacity: var(--text-op);
+  transform: translateY(var(--text-shift));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.title {
+  font-size: clamp(1.1rem, 3.2vh, 1.7rem);
+  margin-bottom: 0.35rem;
+  color: var(--ifm-color-emphasis-900);
+  transition: color 0.35s ease;
+}
+
+.desc {
+  font-size: clamp(0.82rem, 1.9vh, 1rem);
+  line-height: 1.65;
+  color: var(--ifm-color-emphasis-800);
+  margin-bottom: 0;
+  transition: color 0.35s ease;
+}
+
+/* 已绘制完成的行：标题转为强调色 */
+.rowDone .title {
+  color: var(--ifm-color-primary);
+}
+
+/* 正在绘制的行：文字略微提亮 */
+.rowFocus .desc {
+  color: var(--ifm-color-emphasis-900);
+}
+
+/* 图标层：初始与原始布局重合，收拢阶段被移动到一排 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.tileBox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(14px, 2.4vh, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ifm-color-emphasis-900);
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 22%, transparent);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease, background-color 0.35s ease,
+    border-color 0.35s ease, color 0.35s ease;
+}
+
+/* 绘制完成后与该行标题一起转为强调色 */
+.tileDone .tileBox {
+  color: var(--ifm-color-primary);
+}
+
+/* 两份 SVG 完全重叠：静态副本负责初始显示，描边副本负责绘制动画 */
+.tileBox svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 48%;
+  height: 48%;
+}
+
+.staticGlyph {
+  opacity: 1;
+}
+
+.drawGlyph {
+  opacity: 0;
+}
+
+.tile:hover .tileBox,
+.tile:focus-visible .tileBox {
+  transform: translateY(-6px) scale(1.08);
+  color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 20%, transparent);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 14px 28px rgba(46, 133, 85, 0.22);
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+.tile:focus-visible .tileBox {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 4px;
+}
+
+.tileActive .tileBox {
+  background: color-mix(in srgb, var(--ifm-color-primary) 18%, transparent);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+}
+
+/* 收拢成一排后才让当前图标转为强调色，初始阶段与文字同色 */
+.stage[data-converged='true'] .tileActive .tileBox {
+  color: var(--ifm-color-primary);
+}
+
+.tilePinned .tileBox {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 18%, transparent);
+}
+
+/* 绘制完成时向外扩散的一圈反馈 */
+.tileRing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--ifm-color-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tileDone .tileRing {
+  animation: ringBurst 0.7s ease-out;
+}
+
+@keyframes ringBurst {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* 收拢成一排后，图标下方显示名称 */
+.tileLabel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  font-size: clamp(0.75rem, 1.7vh, 0.9rem);
+  white-space: nowrap;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  opacity: var(--label-op);
+}
+
+/* 收拢成一排后，由这张卡片接管文字说明 */
+.card {
+  position: absolute;
+  left: 50%;
+  top: var(--card-top, 50%);
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 2rem));
+  padding: 1.2rem 1.5rem 1rem;
+  border-radius: 18px;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  opacity: var(--card-op);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* 卡片完全浮现后才可交互 */
+.stage[data-converged='true'] .card {
+  pointer-events: auto;
+}
+
+.cardBody {
+  animation: cardIn 0.4s ease-out;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardTitle {
+  font-size: clamp(1.05rem, 2.4vh, 1.3rem);
+  margin-bottom: 0.35rem;
+}
+
+.cardText {
+  font-size: clamp(0.85rem, 1.9vh, 0.98rem);
+  line-height: 1.7;
+  color: var(--ifm-color-emphasis-800);
+  margin-bottom: 0;
+  /* 固定为两行高度，切换条目时卡片高度保持不变 */
+  min-height: 3.4em;
+}
+
+/* 卡片底部的切换点 */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-300);
+  cursor: pointer;
+  transition: background-color 0.25s ease, width 0.25s ease;
+}
+
+.dot:hover {
+  background: var(--ifm-color-emphasis-500);
+}
+
+.dotActive {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--ifm-color-primary);
+}
+
+@media screen and (max-width: 996px) {
+  .rows {
+    padding: 0 0.75rem;
+  }
+
+  .row {
+    gap: 0.85rem;
+  }
+
+  .title {
+    margin-bottom: 0.25rem;
+  }
+
+  .card {
+    padding: 1rem 1.1rem 0.8rem;
+  }
+}
+
+/* 窄屏：图标块收小，保证 5 个排成一行时仍能完整落在屏幕内 */
+@media screen and (max-width: 768px) {
+  .features {
+    --tile: clamp(46px, 16vw, 68px);
+  }
+
+  .rows {
+    gap: clamp(0.4rem, 1.6vh, 1rem);
+  }
+
+  .row {
+    gap: 0.7rem;
+  }
+
+  .title {
+    font-size: clamp(0.95rem, 2.6vh, 1.2rem);
+  }
+
+  .desc {
+    font-size: clamp(0.72rem, 1.7vh, 0.88rem);
+    line-height: 1.55;
+  }
+
+  /* 位置说明交给底部卡片，图标下方只保留当前选中项的名称 */
+  .tileLabel {
+    opacity: 0;
+    font-size: clamp(0.62rem, 1.5vh, 0.78rem);
+  }
+
+  .tileActive .tileLabel {
+    opacity: var(--label-op);
+  }
+}
+
+/* 降低动效偏好：回到静态的交错列表 */
+@media (prefers-reduced-motion: reduce) {
+  .features {
+    height: auto;
+    padding: 3rem 0;
+  }
+
+  .viewport {
+    position: static;
+    height: auto;
+    padding-top: 0;
+  }
+
+  .stage {
+    height: auto;
+    display: block;
+  }
+
+  .rows {
+    gap: 2rem;
+  }
+
+  .overlay,
+  .card {
+    display: none;
+  }
+
+  .slot {
+    border-radius: 24px;
+    color: var(--ifm-color-emphasis-900);
+    background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 22%, transparent);
+  }
+
+  .staticIcon {
+    opacity: 1;
+  }
+}

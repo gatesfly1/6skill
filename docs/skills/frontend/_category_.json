@@ -1,0 +1,9 @@
+{
+  "label": "前端与设计",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/frontend",
+    "description": "页面、组件、动效与视觉设计相关的 skill。"
+  }
+}

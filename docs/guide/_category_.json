@@ -1,0 +1,9 @@
+{
+  "label": "使用指南",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/guide",
+    "description": "如何维护这个 skills 站点：新增条目、套用模板、本地预览。"
+  }
+}

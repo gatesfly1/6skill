@@ -1,0 +1,5 @@
+name = "6skill-cn"
+compatibility_date = "2026-12-11"
+
+# Cloudflare Pages 构建产物目录
+pages_build_output_dir = "build"
