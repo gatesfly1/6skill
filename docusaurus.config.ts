@@ -134,7 +134,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} 6Skill.cn. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} 6Skill.cn`,
     },
     prism: {
       theme: prismThemes.github,

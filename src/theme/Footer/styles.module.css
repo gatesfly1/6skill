@@ -14,7 +14,7 @@
   letter-spacing: -0.03em;
   line-height: 1.1;
   white-space: nowrap;
-  color: var(--ifm-color-emphasis-900);
+  color: var(--ifm-color-primary);
   opacity: 0.16;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease-out;
