@@ -78,7 +78,7 @@ const TEXT_FADE_LENGTH = 0.14;
 const LABEL_FADE_START = 0.7;
 const LABEL_FADE_LENGTH = 0.14;
 // 收拢后图标条带与说明卡片之间的间距
-const GROUP_GAP = 32;
+const GROUP_GAP = 52;
 
 export default function HomepageFeatures(): ReactNode {
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -181,26 +181,25 @@ export default function HomepageFeatures(): ReactNode {
         maxLabelWidth + 8,
       );
 
-      // 整排必须落在可用宽度内，放不下时整体等比缩小
-      // 名称比图标宽时，两端还会各多出一半名称宽度，一并计入
+      // 整排必须落在可用宽度内，放不下时整体等比缩小；
+      // 有余量时可适度放大，让收拢后的图标更醒目
       const available = Math.max(120, metrics.width - 16);
       const desired =
         (count - 1) * metrics.pitch + Math.max(metrics.tile, maxLabelWidth);
-      metrics.scale = Math.min(1, available / desired);
+      metrics.scale = Math.min(1.3, available / desired);
 
       // 缩小后图标与间距的实际视觉尺寸
       const visualTile = metrics.tile * metrics.scale;
       const visualPitch = metrics.pitch * metrics.scale;
       const totalWidth = (count - 1) * visualPitch + visualTile;
 
-      // 收拢后的图标条带与说明卡片作为一个整体，贴近舞台下缘排列，
-      // 避免下方留出大片空白与下一个模块脱节
+      // 收拢后的图标条带与说明卡片作为一个整体，在舞台内垂直居中，
+      // 上下留白均衡，不会出现上方或下方空出大片的情况
       const cardEl = cardRef.current;
       const cardHeight = cardEl?.offsetHeight ?? 0;
       const labelOffset = 26 * metrics.scale;
       const groupHeight = visualTile + labelOffset + GROUP_GAP + cardHeight;
-      const bottomMargin = Math.max(56, metrics.height * 0.1);
-      const groupTop = Math.max(0, metrics.height - bottomMargin - groupHeight);
+      const groupTop = Math.max(0, (metrics.height - groupHeight) / 2);
       const bandCenterY = groupTop + visualTile / 2;
 
       // 卡片顶部位置交给 CSS 变量，由样式定位
@@ -278,10 +277,12 @@ export default function HomepageFeatures(): ReactNode {
         const target = targets[i] ?? {x: 0, y: 0};
         const x = home.x + (target.x - home.x) * converge;
         const y = home.y + (target.y - home.y) * converge;
+        // 尺寸在收拢过程中一并过渡，起始时与原始位置完全一致
+        const scale = 1 + (metrics.scale - 1) * converge;
 
         const tile = tileRefs.current[i];
         if (tile) {
-          tile.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${metrics.scale})`;
+          tile.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
         }
       }
 
@@ -336,7 +337,18 @@ export default function HomepageFeatures(): ReactNode {
     observer.observe(section);
 
     const onResize = () => {
+      // 视口尺寸变化后必须重新量取原始位置。若当前处于收起状态，
+      // 原始布局是隐藏的，需临时展开再量测，否则会沿用旧数据导致图标错位
+      const wasCollapsed = collapsed;
+      if (wasCollapsed) {
+        collapsed = false;
+        stage.dataset.collapsed = 'false';
+      }
       measure();
+      if (wasCollapsed) {
+        collapsed = true;
+        stage.dataset.collapsed = 'true';
+      }
       update();
     };
     window.addEventListener('resize', onResize);
